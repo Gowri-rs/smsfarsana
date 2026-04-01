@@ -13,6 +13,7 @@ import Marks from './pages/Marks';
 import Fees from './pages/Fees';
 import Notifications from './pages/Notifications';
 import Reports from './pages/Reports';
+import AdminProfile from './pages/AdminProfile';
 
 const PrivateRoute = ({ children }) => {
   const { user } = useAuth();
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="fees" element={<Fees />} />
         <Route path="notifications" element={<Notifications />} />
         <Route path="reports" element={<Reports />} />
+        <Route path="profile" element={<AdminProfile />} />
       </Route>
     </Routes>
   );

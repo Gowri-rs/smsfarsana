@@ -10,6 +10,7 @@ import {
   Dashboard, People, School, Class, EventNote, Grade,
   AttachMoney, Notifications, Assessment, Logout, Menu, Person,
 } from '@mui/icons-material';
+import { AdminPanelSettings } from '@mui/icons-material';
 
 const DRAWER_WIDTH = 240;
 
@@ -23,6 +24,7 @@ const allLinks = [
   { to: '/fees', label: 'Fees', icon: <AttachMoney /> },
   { to: '/notifications', label: 'Notifications', icon: <Notifications /> },
   { to: '/reports', label: 'Reports', icon: <Assessment /> },
+  { to: '/profile', label: 'My Profile', icon: <AdminPanelSettings /> },
 ];
 
 const studentLinks = [

@@ -7,6 +7,7 @@ import {
   Chip, Avatar, Divider, CircularProgress, Paper,
 } from '@mui/material';
 import { Edit, Save, Cancel, Person, School, FamilyRestroom } from '@mui/icons-material';
+import { useAuth } from '../contexts/AuthContext';
 
 const InfoRow = ({ label, value }) => (
   <Box sx={{ display: 'flex', py: 0.75, borderBottom: '1px solid', borderColor: 'divider' }}>
@@ -16,6 +17,7 @@ const InfoRow = ({ label, value }) => (
 );
 
 export default function StudentProfile() {
+  const { user } = useAuth();
   const { id } = useParams();
   const [student, setStudent] = useState(null);
   const [error, setError] = useState('');
@@ -78,8 +80,8 @@ export default function StudentProfile() {
   if (!student && !error) return <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}><CircularProgress /></Box>;
   if (error && !student) return <Alert severity="error">{error}</Alert>;
 
-  const isMe = id === 'me';
-
+const isAdmin = user?.role === 'admin';  // add useAuth import if not present
+  const isMe = id === 'me' || isAdmin;
   return (
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 }}>
