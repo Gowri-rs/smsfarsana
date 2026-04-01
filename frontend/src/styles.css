@@ -1,0 +1,4 @@
+/* MUI handles all styling - this file is intentionally minimal */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { text-decoration: none; }
